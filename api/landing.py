@@ -51,7 +51,8 @@ LANDING_HTML = """<!DOCTYPE html>
     .response-example pre { font-family: monospace; font-size: 0.9rem; }
     .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
     .plan { border: 2px solid #e2e8f0; border-radius: 12px; padding: 32px 24px; text-align: center; }
-    .plan.featured { border-color: #012169; }
+    .plan.featured { border-color: #012169; position: relative; }
+    .plan.featured::before { content: "Recommended"; background: #012169; color: white; font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); }
     .plan h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
     .plan .price { font-size: 2.5rem; font-weight: 800; }
     .plan .price span { font-size: 1rem; color: #64748b; }
@@ -61,6 +62,19 @@ LANDING_HTML = """<!DOCTYPE html>
     .faq-item { border-bottom: 1px solid #e2e8f0; padding: 24px 0; }
     .faq-item h3 { font-weight: 600; margin-bottom: 8px; }
     .faq-item p { color: #64748b; }
+
+    /* ── Cross-promo ── */
+    .crosspromo { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 56px 20px; text-align: center; }
+    .crosspromo-inner { max-width: 640px; margin: 0 auto; }
+    .crosspromo-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #94a3b8; margin-bottom: 20px; }
+    .crosspromo-card { background: white; border: 2px solid #c8aa6e; border-radius: 16px; padding: 28px 32px; display: flex; align-items: center; gap: 24px; text-align: left; }
+    .crosspromo-flag { font-size: 3rem; flex-shrink: 0; line-height: 1; }
+    .crosspromo-card h3 { font-size: 1.15rem; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+    .crosspromo-card p { color: #64748b; font-size: 0.92rem; margin-bottom: 16px; }
+    .crosspromo-btn { display: inline-block; background: #1a1a2e; color: white; padding: 10px 22px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .crosspromo-btn:hover { opacity: 0.88; text-decoration: none; }
+    @media (max-width: 520px) { .crosspromo-card { flex-direction: column; text-align: center; } }
+
     footer { background: #012169; color: #a0aec0; text-align: center; padding: 32px 20px; font-size: 0.9rem; }
     footer a { color: #f5f5f5; }
     @media (max-width: 640px) { .hero h1 { font-size: 1.8rem; } }
@@ -68,6 +82,7 @@ LANDING_HTML = """<!DOCTYPE html>
 </head>
 <body>
 
+<!-- ═══════════════ HERO ═══════════════ -->
 <section class="hero">
   <div class="badge">Free tier available</div>
   <h1>UK Document <span>Validator API</span></h1>
@@ -76,6 +91,7 @@ LANDING_HTML = """<!DOCTYPE html>
   <a href="/docs" class="btn btn-outline">Interactive Docs</a>
 </section>
 
+<!-- ═══════════════ ENDPOINTS ═══════════════ -->
 <div class="section">
   <h2>5 Endpoints. Everything you need.</h2>
   <div class="endpoints">
@@ -134,6 +150,7 @@ print(r.json())
   </div>
 </div>
 
+<!-- ═══════════════ PRICING ═══════════════ -->
 <div style="background:#f8fafc; padding: 64px 20px;">
   <div style="max-width:960px; margin:0 auto;">
     <h2 style="font-size:1.8rem; font-weight:700; text-align:center; margin-bottom:32px;">Pricing</h2>
@@ -160,6 +177,7 @@ print(r.json())
   </div>
 </div>
 
+<!-- ═══════════════ FAQ ═══════════════ -->
 <div class="section">
   <h2>Frequently Asked Questions</h2>
   <div class="faq">
@@ -186,8 +204,24 @@ print(r.json())
   </div>
 </div>
 
+<!-- ═══════════════ CROSS-PROMO: SPAIN ═══════════════ -->
+<div class="crosspromo">
+  <div class="crosspromo-inner">
+    <div class="crosspromo-label">Also available</div>
+    <div class="crosspromo-card">
+      <div class="crosspromo-flag">🇪🇸</div>
+      <div>
+        <h3>Spain Document Validator API</h3>
+        <p>Need to validate Spanish documents too? NIF, NIE, CIF and IBAN — same free tier, same simple API. Available in English and Spanish.</p>
+        <a href="https://spanish-validation-api.vercel.app" class="crosspromo-btn">View Spain Validator →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
 <footer>
-  <p>UK Document Validator API &mdash; Available on <a href="https://rapidapi.com/Validatorapi/api/uk-document-validator">RapidAPI</a> &mdash; <a href="/docs">API Docs</a></p>
+  <p>UK Document Validator API &mdash; <a href="https://rapidapi.com/Validatorapi/api/uk-document-validator">RapidAPI</a> &mdash; <a href="/docs">API Docs</a></p>
 </footer>
 
 </body>
