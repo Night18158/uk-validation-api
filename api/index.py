@@ -57,6 +57,11 @@ def sitemap():
     return Response(content=content, media_type="application/xml")
 
 
+@app.get("/google25b98c811de9abe4.html", include_in_schema=False)
+def google_verify():
+    return PlainTextResponse("google-site-verification: google25b98c811de9abe4.html")
+
+
 @app.get("/health", tags=["Status"])
 def health():
     return {"status": "ok", "version": "1.0.0"}
